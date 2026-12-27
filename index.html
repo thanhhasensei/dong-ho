@@ -40,7 +40,7 @@ button.on{background:#b08a45;color:#1d120b}
 <button id="go">🔔 Bật chuông</button>
 <button id="test">Nghe thử</button>
 <button id="tick">Tích tắc: tắt</button>
-<button id="quiet" class="on">Yên lặng 21–7h: bật</button>
+<button id="quiet" class="on">Khung giờ: 7–12h, 15–20h</button>
 <div id="st">Chạm “Bật chuông” một lần để iPad cho phép phát tiếng.</div>
 </div>
 <script>
@@ -65,9 +65,17 @@ function fire(now){
 var ctx=null,out=null,tickOn=false,quiet=true,lastHour='',lastSec=-1,busyUntil=0,lock=null;
 function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v==='1';}catch(x){return d;}}
 function save(k,v){try{localStorage.setItem(k,v?'1':'0');}catch(x){}}
+/* Khung giờ có tiếng, tính bằng phút trong ngày: 6:50–12:10 và 14:50–20:10 */
+var HOURS=[[6*60+50,12*60+10],[14*60+50,20*60+10]];
+function allowed(h,m){
+  var t=h*60+m,k;
+  if(!quiet)return true;
+  for(k=0;k<HOURS.length;k++)if(t>=HOURS[k][0]&&t<=HOURS[k][1])return true;
+  return false;
+}
 function label(){
   $('tick').textContent='Tích tắc: '+(tickOn?'bật':'tắt');$('tick').className=tickOn?'on':'';
-  $('quiet').textContent='Yên lặng 21–7h: '+(quiet?'bật':'tắt');$('quiet').className=quiet?'on':'';
+  $('quiet').textContent='Khung giờ: '+(quiet?'7–12h, 15–20h':'cả ngày');$('quiet').className=quiet?'on':'';
 }
 tickOn=load('tick',false);quiet=load('quiet',true);label();
 
@@ -117,7 +125,7 @@ $('go').onclick=function(){
   if(!audio())return;
   bell(N.e,ctx.currentTime+0.05,2,0.25);awake();
   this.textContent='🔔 Chuông đã bật';this.className='on';
-  $('st').textContent='Đúng mỗi giờ sẽ đổ chuông. Chạm vào đồng hồ để ẩn/hiện nút.';
+  $('st').textContent='Chuông đổ đúng giờ. Chạm vào đồng hồ để ẩn/hiện nút.';
 };
 $('test').onclick=function(){
   if(Date.now()<busyUntil)return;
@@ -143,12 +151,11 @@ function frame(){
     lastSec=s;
     var ha=(h%12)*30+m/2,ma=m*6+s/10;
     rot('hh',ha,226);rot('hhs',ha,226);rot('mh',ma,226);rot('mhs',ma,226);rot('sh',s*6,226);
-    if(tickOn&&!(quiet&&(h>=21||h<7)))click(s%2===0);
+    if(tickOn&&allowed(h,m))click(s%2===0);
     var key=d.toDateString()+h;
     if(m===0&&s<15&&key!==lastHour){
       lastHour=key;
-      /* 7:00 đến 21:00 vẫn đổ chuông */
-      if(ctx&&!(quiet&&(h>21||h<7)))chime(h%12||12);
+      if(ctx&&allowed(h,m))chime(h%12||12);
     }
   }
   raf(frame);
