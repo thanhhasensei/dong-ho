@@ -1,0 +1,333 @@
+{
+  "themes": [
+    {
+      "id": "than-hong",
+      "name": "Than hồng",
+      "bg": "#070c14",
+      "wall": "wall.jpg",
+      "clock": "clock.jpg",
+      "dial": {
+        "x": 200,
+        "y": 226,
+        "hour": 0.78,
+        "minute": 0.8,
+        "second": 77,
+        "fill": "#120b08",
+        "stroke": "#8d6a35",
+        "secondColor": "#8f2418"
+      },
+      "pend": {
+        "img": "pend.png",
+        "x": 165,
+        "y": 400,
+        "w": 70,
+        "h": 206,
+        "px": 200,
+        "py": 402,
+        "deg": 8
+      },
+      "window": [
+        130,
+        402,
+        140,
+        262
+      ],
+      "fire": {
+        "x": 205,
+        "y": 640,
+        "rx": 78,
+        "ry": 46,
+        "rise": 200
+      }
+    },
+    {
+      "id": "ga-dem",
+      "name": "Ga đêm",
+      "bg": "#05090d",
+      "wall": "wall.jpg",
+      "clock": "clock.jpg",
+      "dial": {
+        "x": 205,
+        "y": 250,
+        "hour": 0.86,
+        "minute": 0.86,
+        "second": 84,
+        "fill": "#f4f9fc",
+        "stroke": "#8fa9ba",
+        "secondColor": "#8fb3c9",
+        "cap": "#dfeaf1"
+      },
+      "lamps": [
+        {
+          "x": 226,
+          "y": 490,
+          "r": 40,
+          "c": "C"
+        },
+        {
+          "x": 384,
+          "y": 512,
+          "r": 30,
+          "c": "C"
+        },
+        {
+          "x": 205,
+          "y": 250,
+          "r": 120,
+          "c": "C",
+          "o": 0.12
+        }
+      ],
+      "fog": {
+        "img": "fog.png",
+        "x": -700,
+        "y": 520,
+        "w": 1800,
+        "h": 330,
+        "dx": 120,
+        "sec": 46
+      }
+    },
+    {
+      "id": "banh-rang",
+      "name": "Bánh răng cổ",
+      "bg": "#15120e",
+      "wall": "wall.jpg",
+      "clock": "clock.jpg",
+      "dial": {
+        "x": 200,
+        "y": 172,
+        "hour": 0.88,
+        "minute": 0.92,
+        "second": 86,
+        "fill": "#33424b",
+        "stroke": "#a9bac2",
+        "secondColor": "#c96a2c"
+      },
+      "gears": [
+        {
+          "img": "ga.png",
+          "x": 176,
+          "y": 400,
+          "r": 93,
+          "a": 0,
+          "teeth": 21
+        },
+        {
+          "img": "gb.png",
+          "x": 256,
+          "y": 519.73,
+          "r": 69,
+          "a": 231,
+          "teeth": -15
+        },
+        {
+          "img": "gc.png",
+          "x": 178,
+          "y": 664,
+          "r": 113,
+          "a": 295.74,
+          "teeth": 26
+        },
+        {
+          "img": "gd.png",
+          "x": 299,
+          "y": 384.28,
+          "r": 49,
+          "a": 175.43,
+          "teeth": -10
+        },
+        {
+          "img": "ge.png",
+          "x": 320,
+          "y": 585.82,
+          "r": 41,
+          "a": 216.39,
+          "teeth": 8
+        },
+        {
+          "img": "gf.png",
+          "x": 76,
+          "y": 458.79,
+          "r": 41,
+          "a": 339.62,
+          "teeth": -8
+        }
+      ]
+    },
+    {
+      "id": "hoi-nuoc",
+      "name": "Cỗ máy hơi nước",
+      "bg": "#1c0e06",
+      "wall": "wall.jpg",
+      "clock": "clock.jpg",
+      "dial": {
+        "x": 200,
+        "y": 350,
+        "hour": 0.68,
+        "minute": 0.7,
+        "second": 66,
+        "fill": "#20140b",
+        "stroke": "#7d5a2a",
+        "secondColor": "#a2321a"
+      },
+      "lamps": [
+        {
+          "x": 331,
+          "y": 144,
+          "r": 19,
+          "c": "W"
+        },
+        {
+          "x": 365,
+          "y": 144,
+          "r": 19,
+          "c": "W"
+        },
+        {
+          "x": 331,
+          "y": 188,
+          "r": 19,
+          "c": "W"
+        },
+        {
+          "x": 365,
+          "y": 188,
+          "r": 19,
+          "c": "W"
+        }
+      ],
+      "steam": {
+        "x": 200,
+        "y": 96,
+        "rise": 150,
+        "r": 22
+      },
+      "gears": [
+        {
+          "img": "ga.png",
+          "x": 64,
+          "y": 634,
+          "r": 58,
+          "a": 0,
+          "step": 6
+        },
+        {
+          "img": "gb.png",
+          "x": 146,
+          "y": 512,
+          "r": 60,
+          "a": 17,
+          "step": -7.5
+        },
+        {
+          "img": "gc.png",
+          "x": 274,
+          "y": 486,
+          "r": 50,
+          "a": 34,
+          "step": 9
+        },
+        {
+          "img": "gd.png",
+          "x": 210,
+          "y": 640,
+          "r": 56,
+          "a": 51,
+          "step": -6.5
+        },
+        {
+          "img": "ge.png",
+          "x": 324,
+          "y": 642,
+          "r": 62,
+          "a": 68,
+          "step": 5.5
+        },
+        {
+          "img": "gf.png",
+          "x": 338,
+          "y": 404,
+          "r": 46,
+          "a": 85,
+          "step": -10
+        }
+      ]
+    },
+    {
+      "id": "vong-rang",
+      "name": "Vòng răng cưa",
+      "bg": "#3c3f3a",
+      "wall": "wall.jpg",
+      "clock": "clock.jpg",
+      "dial": {
+        "x": 200,
+        "y": 196,
+        "hour": 0.86,
+        "minute": 0.9,
+        "second": 86,
+        "fill": "#17110c",
+        "stroke": "#17110c",
+        "secondColor": "#a2321a"
+      },
+      "gears": [
+        {
+          "img": "ga.png",
+          "x": 190,
+          "y": 432,
+          "r": 92,
+          "a": 0,
+          "teeth": 21
+        },
+        {
+          "img": "gb.png",
+          "x": 214,
+          "y": 606.36,
+          "r": 100,
+          "a": 266.75,
+          "teeth": -23
+        },
+        {
+          "img": "gc.png",
+          "x": 164,
+          "y": 749.9,
+          "r": 68,
+          "a": 299.64,
+          "teeth": 15
+        },
+        {
+          "img": "gd.png",
+          "x": 314,
+          "y": 386.75,
+          "r": 56,
+          "a": 169.86,
+          "teeth": -12
+        },
+        {
+          "img": "ge.png",
+          "x": 334,
+          "y": 685.95,
+          "r": 60,
+          "a": 202.53,
+          "teeth": 13
+        },
+        {
+          "img": "gf.png",
+          "x": 71,
+          "y": 466.86,
+          "r": 48,
+          "a": 345.39,
+          "teeth": -10
+        },
+        {
+          "img": "gg.png",
+          "x": 80,
+          "y": 629.59,
+          "r": 52,
+          "a": 0.94,
+          "teeth": 11
+        }
+      ]
+    }
+  ]
+}
