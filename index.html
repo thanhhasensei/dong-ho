@@ -65,7 +65,7 @@ function fire(now){
 var ctx=null,out=null,tickOn=false,quiet=true,lastHour='',lastSec=-1,busyUntil=0,lock=null;
 function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v==='1';}catch(x){return d;}}
 function save(k,v){try{localStorage.setItem(k,v?'1':'0');}catch(x){}}
-/* Khung giờ có tiếng, tính bằng phút trong ngày: 6:50–12:10 và 14:50–20:10 */
+/* Khung giờ có tiếng, tính bằng phút trong ngày. Đây là mặc định; muốn đổi thì sửa khung-gio.json */
 var HOURS=[[6*60+50,12*60+10],[14*60+50,20*60+10]];
 function allowed(h,m){
   var t=h*60+m,k;
@@ -73,11 +73,47 @@ function allowed(h,m){
   for(k=0;k<HOURS.length;k++)if(t>=HOURS[k][0]&&t<=HOURS[k][1])return true;
   return false;
 }
+function mins(s){
+  var x=/^(\d{1,2}):(\d{2})$/.exec(s);
+  return x&&+x[1]<24&&+x[2]<60?+x[1]*60+ +x[2]:-1;
+}
+/* Nhận nội dung khung-gio.json; sai định dạng thì bỏ qua, giữ khung giờ đang dùng */
+function apply(txt){
+  var a,n=[],k,x,y;
+  try{a=JSON.parse(txt).khungGio;}catch(e){return false;}
+  if(!a||!a.length)return false;
+  for(k=0;k<a.length;k++){
+    if(!a[k]||a[k].length!==2)return false;
+    x=mins(a[k][0]);y=mins(a[k][1]);
+    if(x<0||y<0||x>y)return false;
+    n.push([x,y]);
+  }
+  HOURS=n;label();return true;
+}
+function refresh(){
+  var q=new XMLHttpRequest();
+  q.open('GET','khung-gio.json?t='+Date.now(),true);
+  q.onload=function(){
+    if(q.status===200&&apply(q.responseText))try{localStorage.setItem('hours',q.responseText);}catch(e){}
+  };
+  q.send();
+}
+/* Các giờ tròn sẽ đổ chuông, ví dụ "7–12h, 15–20h" */
+function hoursText(){
+  var o=[],k,x,y;
+  for(k=0;k<HOURS.length;k++){
+    x=Math.ceil(HOURS[k][0]/60);y=Math.floor(HOURS[k][1]/60);
+    if(x<=y)o.push(x===y?x+'h':x+'–'+y+'h');
+  }
+  return o.join(', ')||'không đổ chuông';
+}
 function label(){
   $('tick').textContent='Tích tắc: '+(tickOn?'bật':'tắt');$('tick').className=tickOn?'on':'';
-  $('quiet').textContent='Khung giờ: '+(quiet?'7–12h, 15–20h':'cả ngày');$('quiet').className=quiet?'on':'';
+  $('quiet').textContent='Khung giờ: '+(quiet?hoursText():'cả ngày');$('quiet').className=quiet?'on':'';
 }
 tickOn=load('tick',false);quiet=load('quiet',true);label();
+try{apply(localStorage.getItem('hours')||'');}catch(x){}
+refresh();setInterval(refresh,600000);
 
 function audio(){
   if(!ctx){
@@ -140,6 +176,7 @@ function arm(){clearTimeout(hideTimer);hideTimer=setTimeout(function(){if(ctx)id
 $('wrap').onclick=function(){idle(document.body.className!=='idle');arm();};
 $('bar').addEventListener('click',arm);
 document.addEventListener('visibilitychange',function(){
+  if(!document.hidden)refresh();
   if(!document.hidden&&ctx){audio();awake();}
 });
 function rot(id,deg,y){$(id).setAttribute('transform','rotate('+deg+' 200 '+y+')');}
