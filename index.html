@@ -89,9 +89,9 @@ function motion(sec,frac,now){
     q=GE[k].q;p=(q.a+(q.teeth?180*x/q.teeth:q.step*x))%360;
     GE[k].e.setAttribute('transform','translate('+q.x+' '+q.y+') rotate('+p.toFixed(2)+')');
   }
+  if(now-lastSlow<0.095&&now>=lastSlow)return;
+  lastSlow=now;fire(now%86400);
   if(f){q='translate3d('+(f.dx*Math.sin(now*2*Math.PI/f.sec)).toFixed(1)+'px,0,0)';$('fogL').style.webkitTransform=q;$('fogL').style.transform=q;}
-  if(now-lastSlow<0.06&&now>=lastSlow)return;
-  lastSlow=now;
   for(k=0;k<LA.length;k++){
     p=0.72+0.14*Math.sin(now*2.1+k*2)+0.1*Math.sin(now*7.3+k*5);
     if(T.lamps[k].c==='C'&&!T.lamps[k].o&&Math.sin(now*0.7+k*3)>0.97)p*=0.35;
@@ -293,12 +293,20 @@ document.addEventListener('visibilitychange',function(){
 });
 function rot(id,deg,x,y){$(id).setAttribute('transform','rotate('+deg+' '+x+' '+y+')');}
 function turn(id,deg,k){$(id).setAttribute('transform','rotate('+deg+') scale('+k+')');}
-var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame;
+/* Tiết kiệm pin: chỉ vẽ khi có thứ cần nhúc nhích, không vẽ 60 lần/giây.
+   Quả lắc 20 lần/giây; bánh răng 20 lần/giây lúc đang nhích rồi nghỉ; sương, đèn, hơi nước, than 10 lần/giây */
+function pause(ms){
+  var w=1000;
+  if(T){
+    if(T.fire||T.fog||T.lamps||T.steam)w=100;
+    if(T.pend||(T.gears&&ms<350))w=50;
+  }
+  return Math.max(10,Math.min(w,1002-ms));
+}
 function frame(){
   var d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours();
   if(T)motion(Math.floor(d.getTime()/1000),ms/1000,d.getTime()/1000);
   if(T&&T.pend)rot('pend',(T.pend.deg*Math.cos(Math.PI*(s%2+ms/1000))).toFixed(3),T.pend.px,T.pend.py);
-  fire(Date.now()/1000%86400);
   if(s!==lastSec){
     lastSec=s;
     var ha=(h%12)*30+m/2,ma=m*6+s/10;
@@ -310,9 +318,9 @@ function frame(){
       if(ctx&&allowed(h,m))chime(h%12||12);
     }
   }
-  raf(frame);
+  setTimeout(frame,pause(new Date().getMilliseconds()));
 }
-raf(frame);
+frame();
 })();
 </script>
 </body>
