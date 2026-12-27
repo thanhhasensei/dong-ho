@@ -7,61 +7,34 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Đồng hồ">
-<meta name="theme-color" content="#140d09">
+<meta name="theme-color" content="#070c14">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Đồng hồ quả lắc</title>
 <meta name="claude:search" content="Đồng hồ quả lắc kiểu cổ (grandfather clock) chạy theo giờ máy. Mỗi giờ tự ngân giai điệu Westminster và gõ đủ số tiếng chuông. Có nút nghe thử, tiếng tích tắc và giờ yên lặng ban đêm.">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#140d09;color:#f1dfb8;font-family:Georgia,serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#070c14;color:#f1dfb8;font-family:Georgia,serif}
 body{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
   box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #wrap{-webkit-flex:1;flex:1;min-height:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-svg{position:absolute;top:0;left:0;width:100%;height:100%}
-#bar{text-align:center;padding:6px 4px 12px}
+svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;-webkit-transform:translateZ(0);transform:translateZ(0)}
+#bar{position:relative;z-index:2;text-align:center;padding:8px 4px 12px;background:#070c14;background:linear-gradient(rgba(7,12,20,0),#070c14 55%)}
 body.idle #bar{display:none}
-button{font:16px Georgia,serif;color:#f1dfb8;background:#3a2317;border:1px solid #b08a45;border-radius:22px;padding:10px 16px;margin:4px}
+button{font:16px Georgia,serif;color:#f1dfb8;background:#2a1a12;border:1px solid #b08a45;border-radius:22px;padding:10px 16px;margin:4px}
 button.on{background:#b08a45;color:#1d120b}
 #st{font-size:13px;opacity:.75;margin-top:2px}
 </style>
 </head>
 <body>
-<div id="wrap">
-<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Đồng hồ quả lắc">
-<defs>
-<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b1f10"/><stop offset=".5" stop-color="#7a4523"/><stop offset="1" stop-color="#341a0d"/></linearGradient>
-<radialGradient id="brass" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#c99a3e"/><stop offset="1" stop-color="#7d5a1c"/></radialGradient>
-</defs>
-<g fill="url(#wood)" stroke="#1f0f07" stroke-width="3">
-<path d="M70 80 Q110 80 140 45 Q170 15 200 15 Q230 15 260 45 Q290 80 330 80 L330 105 L70 105Z"/>
-<rect x="80" y="105" width="240" height="250"/>
-<rect x="65" y="355" width="270" height="24" rx="5"/>
-<rect x="100" y="379" width="200" height="300"/>
-<rect x="70" y="679" width="260" height="24" rx="5"/>
-<rect x="85" y="703" width="230" height="65"/>
-<rect x="70" y="768" width="260" height="22" rx="4"/>
-</g>
-<circle cx="200" cy="14" r="11" fill="url(#brass)"/>
-<rect x="124" y="400" width="152" height="260" rx="70" fill="#120905" stroke="#b08a45" stroke-width="5"/>
-<g stroke="#b08a45" stroke-width="3" fill="url(#brass)">
-<line x1="160" y1="405" x2="160" y2="545"/><ellipse cx="160" cy="565" rx="11" ry="30"/>
-<line x1="240" y1="405" x2="240" y2="515"/><ellipse cx="240" cy="535" rx="11" ry="30"/>
-</g>
-<g id="pend">
-<line x1="200" y1="402" x2="200" y2="590" stroke="#d8b260" stroke-width="5"/>
-<circle cx="200" cy="605" r="34" fill="url(#brass)"/>
-<circle cx="200" cy="605" r="22" fill="none" stroke="#8a6420" stroke-width="2"/>
-</g>
-<rect x="130" y="715" width="140" height="40" rx="3" fill="none" stroke="#b08a45" stroke-width="2"/>
-<circle cx="200" cy="228" r="112" fill="url(#brass)"/>
-<circle cx="200" cy="228" r="100" fill="#f4e9cd" stroke="#6d4c17" stroke-width="3"/>
-<g id="face" fill="#2a1a0c" font-family="Georgia,serif" font-size="20" text-anchor="middle"></g>
-<line id="hh" x1="200" y1="240" x2="200" y2="176" stroke="#1d1108" stroke-width="8" stroke-linecap="round"/>
-<line id="mh" x1="200" y1="244" x2="200" y2="146" stroke="#1d1108" stroke-width="5" stroke-linecap="round"/>
-<line id="sh" x1="200" y1="252" x2="200" y2="142" stroke="#9b2c1c" stroke-width="2"/>
-<circle cx="200" cy="228" r="8" fill="url(#brass)"/>
-</svg>
+<div id="wrap" role="img" aria-label="Đồng hồ quả lắc">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 840" aria-hidden="true"><image x="-500" y="-150" width="1400" height="1100" xlink:href="wall.jpg"/><image x="0" y="0" width="400" height="840" xlink:href="clock.jpg"/></svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 840" aria-hidden="true"><defs><radialGradient id="fire"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".9"/><stop offset=".3" stop-color="#ff6a2a" stop-opacity=".5"/><stop offset="1" stop-color="#a01c08" stop-opacity="0"/></radialGradient><clipPath id="glc"><rect x="130" y="402" width="140" height="262"/></clipPath></defs>
+<g clip-path="url(#glc)"><ellipse id="glow" cx="205" cy="640" rx="78" ry="46" fill="url(#fire)"/><g id="sparks" fill="#ffb060"></g><g id="pend"><image x="165" y="400" width="70" height="206" xlink:href="pend.png"/></g></g></svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 840" aria-hidden="true"><defs><path id="hourp" d="M-3 12L-2.500 -22C-9 -26 -11 -33 -6 -38C-3 -40 -2 -42 -2 -45C-8 -45 -9 -51 -4 -54Q-1 -57 0 -66Q1 -57 4 -54C9 -51 8 -45 2 -45C2 -42 3 -40 6 -38C11 -33 9 -26 2.500 -22L3 12ZM0 -26C5 -29 5 -34 0 -36C-5 -34 -5 -29 0 -26Z" fill-rule="evenodd"/><path id="minp" d="M-2.600 16L-1.800 -44C-7 -48 -7 -55 -1.600 -59L0 -97L1.600 -59C7 -55 7 -48 1.800 -44L2.600 16ZM0 -47C3 -50 3 -53 0 -56C-3 -53 -3 -50 0 -47Z" fill-rule="evenodd"/><radialGradient id="cap" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#fff8d8"/><stop offset=".4" stop-color="#d9ac4c"/><stop offset="1" stop-color="#4d300a"/></radialGradient></defs>
+<g transform="translate(2 3.5)" fill="#000" fill-opacity=".3"><g id="hhs"><use xlink:href="#hourp" transform="translate(200 226) scale(.78)" /></g><g id="mhs"><use xlink:href="#minp" transform="translate(200 226) scale(.8)" /></g></g>
+<g id="hh"><use xlink:href="#hourp" transform="translate(200 226) scale(.78)" fill="#120b08" stroke="#8d6a35" stroke-width=".5"/></g><g id="mh"><use xlink:href="#minp" transform="translate(200 226) scale(.8)" fill="#120b08" stroke="#8d6a35" stroke-width=".5"/></g>
+<g id="sh"><path d="M199.3 248L199.6 149H200.4L200.7 248Z" fill="#8f2418"/><circle cx="200" cy="246" r="3" fill="#8f2418"/></g><circle cx="200" cy="226" r="5.5" fill="url(#cap)" stroke="#2b1908" stroke-width=".7"/></svg>
 </div>
 <div id="bar">
 <button id="go">🔔 Bật chuông</button>
@@ -74,16 +47,20 @@ button.on{background:#b08a45;color:#1d120b}
 (function(){
 var NS='http://www.w3.org/2000/svg';
 function $(i){return document.getElementById(i);}
-var face=$('face'),R=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],i,a,e;
-for(i=0;i<60;i++){
-  a=i*Math.PI/30;e=document.createElementNS(NS,'circle');
-  e.setAttribute('cx',200+93*Math.sin(a));e.setAttribute('cy',228-93*Math.cos(a));
-  e.setAttribute('r',i%5?1:2.6);face.appendChild(e);
+var SP=[],i;
+for(i=0;i<16;i++){
+  var c=document.createElementNS(NS,'circle');c.setAttribute('r',(0.5+Math.random()*0.8).toFixed(2));$('sparks').appendChild(c);
+  SP.push({e:c,x:160+Math.random()*90,t:Math.random(),v:0.1+Math.random()*0.14,w:Math.random()*6});
 }
-for(i=0;i<12;i++){
-  a=i*Math.PI/6;e=document.createElementNS(NS,'text');
-  e.setAttribute('x',200+74*Math.sin(a));e.setAttribute('y',235-74*Math.cos(a));
-  e.textContent=R[i];face.appendChild(e);
+/* than hồng bập bùng, tàn lửa bay lên */
+function fire(now){
+  var k,p,q;
+  $('glow').setAttribute('opacity',(0.5+0.22*Math.sin(now*1.7)+0.13*Math.sin(now*4.3+1)).toFixed(2));
+  for(k=0;k<SP.length;k++){
+    p=SP[k];q=(p.t+now*p.v)%1;
+    p.e.setAttribute('cx',(p.x+7*Math.sin(now*0.9+p.w+q*5)).toFixed(1));p.e.setAttribute('cy',(636-q*200).toFixed(1));
+    p.e.setAttribute('opacity',(Math.sin(Math.PI*Math.sqrt(q))*0.9).toFixed(2));
+  }
 }
 var ctx=null,out=null,tickOn=false,quiet=true,lastHour='',lastSec=-1,busyUntil=0,lock=null;
 function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v==='1';}catch(x){return d;}}
@@ -161,10 +138,11 @@ function rot(id,deg,y){$(id).setAttribute('transform','rotate('+deg+' 200 '+y+')
 var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame;
 function frame(){
   var d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours();
-  rot('hh',(h%12)*30+m/2,228);rot('mh',m*6+s/10,228);rot('sh',s*6,228);
-  rot('pend',9*Math.cos(Math.PI*(s%2+ms/1000)),402);
+  rot('pend',(8*Math.cos(Math.PI*(s%2+ms/1000))).toFixed(3),402);fire(Date.now()/1000%86400);
   if(s!==lastSec){
     lastSec=s;
+    var ha=(h%12)*30+m/2,ma=m*6+s/10;
+    rot('hh',ha,226);rot('hhs',ha,226);rot('mh',ma,226);rot('mhs',ma,226);rot('sh',s*6,226);
     if(tickOn&&!(quiet&&(h>=21||h<7)))click(s%2===0);
     var key=d.toDateString()+h;
     if(m===0&&s<15&&key!==lastHour){
