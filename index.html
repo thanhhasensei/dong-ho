@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đồng hồ quả lắc</title>
+<meta name="claude:search" content="Đồng hồ quả lắc kiểu cổ (grandfather clock) chạy theo giờ máy. Mỗi giờ tự ngân giai điệu Westminster và gõ đủ số tiếng chuông. Có nút nghe thử, tiếng tích tắc và giờ yên lặng ban đêm.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#140d09;color:#f1dfb8;font-family:Georgia,serif}
+body{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#wrap{-webkit-flex:1;flex:1;min-height:0;position:relative}
+svg{position:absolute;top:0;left:0;width:100%;height:100%}
+#bar{text-align:center;padding:6px 4px 12px}
+button{font:16px Georgia,serif;color:#f1dfb8;background:#3a2317;border:1px solid #b08a45;border-radius:22px;padding:10px 16px;margin:4px}
+button.on{background:#b08a45;color:#1d120b}
+#st{font-size:13px;opacity:.75;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="wrap">
+<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Đồng hồ quả lắc">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b1f10"/><stop offset=".5" stop-color="#7a4523"/><stop offset="1" stop-color="#341a0d"/></linearGradient>
+<radialGradient id="brass" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#c99a3e"/><stop offset="1" stop-color="#7d5a1c"/></radialGradient>
+</defs>
+<g fill="url(#wood)" stroke="#1f0f07" stroke-width="3">
+<path d="M70 80 Q110 80 140 45 Q170 15 200 15 Q230 15 260 45 Q290 80 330 80 L330 105 L70 105Z"/>
+<rect x="80" y="105" width="240" height="250"/>
+<rect x="65" y="355" width="270" height="24" rx="5"/>
+<rect x="100" y="379" width="200" height="300"/>
+<rect x="70" y="679" width="260" height="24" rx="5"/>
+<rect x="85" y="703" width="230" height="65"/>
+<rect x="70" y="768" width="260" height="22" rx="4"/>
+</g>
+<circle cx="200" cy="14" r="11" fill="url(#brass)"/>
+<rect x="124" y="400" width="152" height="260" rx="70" fill="#120905" stroke="#b08a45" stroke-width="5"/>
+<g stroke="#b08a45" stroke-width="3" fill="url(#brass)">
+<line x1="160" y1="405" x2="160" y2="545"/><ellipse cx="160" cy="565" rx="11" ry="30"/>
+<line x1="240" y1="405" x2="240" y2="515"/><ellipse cx="240" cy="535" rx="11" ry="30"/>
+</g>
+<g id="pend">
+<line x1="200" y1="402" x2="200" y2="590" stroke="#d8b260" stroke-width="5"/>
+<circle cx="200" cy="605" r="34" fill="url(#brass)"/>
+<circle cx="200" cy="605" r="22" fill="none" stroke="#8a6420" stroke-width="2"/>
+</g>
+<rect x="130" y="715" width="140" height="40" rx="3" fill="none" stroke="#b08a45" stroke-width="2"/>
+<circle cx="200" cy="228" r="112" fill="url(#brass)"/>
+<circle cx="200" cy="228" r="100" fill="#f4e9cd" stroke="#6d4c17" stroke-width="3"/>
+<g id="face" fill="#2a1a0c" font-family="Georgia,serif" font-size="20" text-anchor="middle"></g>
+<line id="hh" x1="200" y1="240" x2="200" y2="176" stroke="#1d1108" stroke-width="8" stroke-linecap="round"/>
+<line id="mh" x1="200" y1="244" x2="200" y2="146" stroke="#1d1108" stroke-width="5" stroke-linecap="round"/>
+<line id="sh" x1="200" y1="252" x2="200" y2="142" stroke="#9b2c1c" stroke-width="2"/>
+<circle cx="200" cy="228" r="8" fill="url(#brass)"/>
+</svg>
+</div>
+<div id="bar">
+<button id="go">🔔 Bật chuông</button>
+<button id="test">Nghe thử</button>
+<button id="tick">Tích tắc: tắt</button>
+<button id="quiet" class="on">Yên lặng 21–7h: bật</button>
+<div id="st">Chạm “Bật chuông” một lần để iPad cho phép phát tiếng.</div>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function $(i){return document.getElementById(i);}
+var face=$('face'),R=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'],i,a,e;
+for(i=0;i<60;i++){
+  a=i*Math.PI/30;e=document.createElementNS(NS,'circle');
+  e.setAttribute('cx',200+93*Math.sin(a));e.setAttribute('cy',228-93*Math.cos(a));
+  e.setAttribute('r',i%5?1:2.6);face.appendChild(e);
+}
+for(i=0;i<12;i++){
+  a=i*Math.PI/6;e=document.createElementNS(NS,'text');
+  e.setAttribute('x',200+74*Math.sin(a));e.setAttribute('y',235-74*Math.cos(a));
+  e.textContent=R[i];face.appendChild(e);
+}
+var ctx=null,out=null,tickOn=false,quiet=true,lastHour='',lastSec=-1,busyUntil=0,lock=null;
+function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v==='1';}catch(x){return d;}}
+function save(k,v){try{localStorage.setItem(k,v?'1':'0');}catch(x){}}
+function label(){
+  $('tick').textContent='Tích tắc: '+(tickOn?'bật':'tắt');$('tick').className=tickOn?'on':'';
+  $('quiet').textContent='Yên lặng 21–7h: '+(quiet?'bật':'tắt');$('quiet').className=quiet?'on':'';
+}
+tickOn=load('tick',false);quiet=load('quiet',true);label();
+
+function audio(){
+  if(!ctx){
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(!C){$('st').textContent='Máy này không phát được âm thanh.';return false;}
+    ctx=new C();out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+  }
+  if(ctx.state!=='running'&&ctx.resume)ctx.resume();
+  return true;
+}
+function tone(f,t,dur,vol){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05);
+}
+function bell(f,t,dur,vol){
+  var p=[[0.5,0.5,1.2],[1,1,1],[1.19,0.35,0.7],[2,0.45,0.55],[2.74,0.25,0.35],[4.07,0.12,0.2]],k;
+  for(k=0;k<p.length;k++)tone(f*p[k][0],t,dur*p[k][2],vol*p[k][1]);
+}
+var N={g:415.3,f:370,e:329.6,b:246.9};
+var WEST=['egfb','efge','gefb','bfge'];
+function chime(h){
+  if(!audio())return;
+  var t=ctx.currentTime+0.2,i,j;
+  for(i=0;i<WEST.length;i++){
+    for(j=0;j<4;j++){bell(N[WEST[i].charAt(j)],t,2.6,0.2);t+=j===3?1.3:0.65;}
+  }
+  t+=1;
+  for(i=0;i<h;i++){bell(164.8,t,4.5,0.35);t+=2.2;}
+  busyUntil=Date.now()+(t-ctx.currentTime+3)*1000;
+}
+function click(high){
+  if(!ctx)return;
+  tone(high?1900:1400,ctx.currentTime,0.04,0.06);
+}
+function awake(){
+  if(navigator.wakeLock&&!lock)navigator.wakeLock.request('screen').then(function(l){
+    lock=l;l.addEventListener('release',function(){lock=null;});
+  })['catch'](function(){});
+}
+$('go').onclick=function(){
+  if(!audio())return;
+  bell(N.e,ctx.currentTime+0.05,2,0.25);awake();
+  this.textContent='🔔 Chuông đã bật';this.className='on';
+  $('st').textContent='Đúng mỗi giờ đồng hồ sẽ đổ chuông.';
+};
+$('test').onclick=function(){
+  if(Date.now()<busyUntil)return;
+  chime(3);$('st').textContent='Đang nghe thử: chuông báo 3 giờ.';
+};
+$('tick').onclick=function(){tickOn=!tickOn;save('tick',tickOn);if(tickOn)audio();label();};
+$('quiet').onclick=function(){quiet=!quiet;save('quiet',quiet);label();};
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&ctx){audio();awake();}
+});
+function rot(id,deg,y){$(id).setAttribute('transform','rotate('+deg+' 200 '+y+')');}
+var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame;
+function frame(){
+  var d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours();
+  rot('hh',(h%12)*30+m/2,228);rot('mh',m*6+s/10,228);rot('sh',s*6,228);
+  rot('pend',9*Math.cos(Math.PI*(s%2+ms/1000)),402);
+  if(s!==lastSec){
+    lastSec=s;
+    if(tickOn&&!(quiet&&(h>=21||h<7)))click(s%2===0);
+    var key=d.toDateString()+h;
+    if(m===0&&s<15&&key!==lastHour){
+      lastHour=key;
+      /* 7:00 đến 21:00 vẫn đổ chuông */
+      if(ctx&&!(quiet&&(h>21||h<7)))chime(h%12||12);
+    }
+  }
+  raf(frame);
+}
+raf(frame);
+})();
+</script>
+</body>
+</html>
